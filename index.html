@@ -1256,7 +1256,7 @@
         </div>
 
         <div class="flex items-center gap-2">
-          <input type="checkbox" id="share-include-data" checked="" onchange="updateGeneratedShareLink()" class="rounded text-emerald focus:ring-burgundy">
+          <input type="checkbox" id="share-include-data" onchange="updateGeneratedShareLink()" class="rounded text-emerald focus:ring-burgundy">
           <label for="share-include-data" class="text-xs text-burgundy-dark/85">
             Sematkan seluruh teks hasil editan ke dalam tautan (<code class="text-emerald-dark font-semibold">#data=...</code>)
           </label>
@@ -3524,9 +3524,30 @@
 
       document.getElementById('share-generated-url').value = finalUrl;
 
-      const recipientLabel = guestInput || 'Bapak/Ibu/Saudara/i';
-      const coupleLabel = `${invitationData.cover.brideShort} & ${invitationData.cover.groomShort}`;
-      const waMessage = `Assalamu'alaikum Warahmatullahi Wabarakatuh.\n\nKepada Yth. *${recipientLabel}*,\n\nTanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami:\n\n*${coupleLabel}*\n📅 ${invitationData.cover.dateShort}\n\nInfo lengkap & konfirmasi kehadiran dapat diakses melalui tautan undangan digital berikut:\n${finalUrl}\n\nMerupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.\n\nWassalamu'alaikum Warahmatullahi Wabarakatuh.`;
+      const recipientLabel = guestInput || 'Tamu Undangan';
+      const waMessage = `Assalamu’alaikum Wr. Wb.
+Kepada Yth. Bapak/Ibu/Saudara/i ${recipientLabel},
+
+Tanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara resepsi pernikahan kami:
+
+Bintang & Irren
+
+InsyaAllah akan dilaksanakan pada:
+Hari/Tanggal: Sabtu, 26 Desember 2026
+Pukul: 11.00 WIB – selesai
+Tempat: Indies Bandung Hotel
+
+Untuk informasi lengkap mengenai acara dan lokasi, silakan mengakses undangan digital melalui tautan berikut:
+
+${finalUrl}
+
+Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
+
+Atas perhatian dan kehadirannya, kami ucapkan terima kasih.
+Wassalamu’alaikum Wr. Wb.
+
+Hormat kami,
+Bintang & Irren`;
 
       document.getElementById('share-wa-preview').value = waMessage;
     }
@@ -3610,6 +3631,9 @@
       await loadInitialState();
       applyInitialGuestMode();
       renderAllSections();
+      if (new URLSearchParams(window.location.search).get('share') === '1') {
+        openShareModal();
+      }
     });
   </script>
 
